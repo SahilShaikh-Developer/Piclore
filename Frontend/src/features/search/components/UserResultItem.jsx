@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { Avatar, Button } from "../../../design-system";
 
 const UserResultItem = ({ user, currentUsername, onToggleFollow }) => {
   const [following, setFollowing] = useState(false);
@@ -50,31 +51,39 @@ const UserResultItem = ({ user, currentUsername, onToggleFollow }) => {
   };
 
   return (
-    <li className="search-result-item">
-      <div className="search-result-row">
+    <li className="ds-search-result-item">
+      <div className="ds-search-result-row">
         <Link
-          className="search-user-link"
+          className="ds-search-user-link"
           to={`/profile/${encodeURIComponent(user.username)}`}
         >
-          <img
-            className="search-avatar"
+          <Avatar
+            size="sm"
             src={user.profileImage}
             alt={`${user.username}'s avatar`}
+            name={user.username}
           />
-          <span className="search-username">{user.username}</span>
+          <span className="ds-search-username">{user.username}</span>
         </Link>
         {canFollow && (
-          <button
+          <Button
             type="button"
-            className={`button primary-button search-follow-btn${user.isFollowing ? " following" : ""}`}
+            variant={user.isFollowing ? "secondary" : "primary"}
+            size="sm"
+            className="ds-search-follow-btn"
             disabled={following}
+            loading={following}
             onClick={handleFollowClick}
           >
             {user.isFollowing ? "Unfollow" : "Follow"}
-          </button>
+          </Button>
         )}
       </div>
-      {followError && <p className="search-follow-error">{followError}</p>}
+      {followError && (
+        <p className="ds-search-follow-error" aria-live="polite">
+          {followError}
+        </p>
+      )}
     </li>
   );
 };

@@ -1,7 +1,11 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
+import {
+  Button,
+  Search as SearchIcon,
+  TextField,
+} from "../../../design-system";
 import { useAuth } from "../../auth/hooks/useAuth";
-import Nav from "../../shared/components/Nav";
 import UserResultItem from "../components/UserResultItem";
 import { useUserSearch } from "../hooks/useUserSearch";
 import "../style/search.scss";
@@ -18,66 +22,77 @@ const Search = () => {
   }, []);
 
   return (
-    <main className="search-page">
-      <Nav />
-      <section className="search-container">
-        <div className="search-header">
-          <h1>Search users</h1>
-          <Link className="search-back-link" to="/">
+    <div className="ds-search-page">
+      <section className="ds-search-container">
+        <div className="ds-search-header">
+          <h1 className="ds-search-title">Search users</h1>
+          <Link
+            className="ds-btn ds-btn--ghost ds-btn--sm ds-search-back-link"
+            to="/"
+          >
             Back to feed
           </Link>
         </div>
 
-        <input
-          ref={inputRef}
-          type="text"
-          className="search-input"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          maxLength={50}
-          placeholder="Search username"
-          aria-label="Search username"
-        />
+        <div className="ds-search-field-wrap" role="search">
+          <span className="ds-search-field-icon" aria-hidden="true">
+            <SearchIcon size={18} />
+          </span>
+          <TextField
+            ref={inputRef}
+            type="search"
+            className="ds-search-field"
+            label="Search username"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            maxLength={50}
+            placeholder="Search username"
+          />
+        </div>
 
         {status === "idle" && (
-          <p className="search-status">Type a username to search</p>
+          <p className="ds-search-hint">Type a username to search</p>
         )}
 
         {status === "loading" && (
-          <p className="search-status">Searching...</p>
+          <p className="ds-search-hint" aria-live="polite">
+            Searching...
+          </p>
         )}
 
         {status === "error" && (
-          <div className="search-status">
-            <p className="search-error">{error}</p>
-            <button
-              type="button"
-              className="button primary-button"
-              onClick={retry}
-            >
+          <div className="ds-surface ds-search-state">
+            <p className="ds-search-error" aria-live="polite">
+              {error}
+            </p>
+            <Button type="button" variant="secondary" onClick={retry}>
               Try again
-            </button>
+            </Button>
           </div>
         )}
 
         {status === "success" && users.length === 0 && (
-          <p className="search-status">No users found</p>
+          <div className="ds-surface ds-search-state">
+            <p className="ds-search-muted">No users found</p>
+          </div>
         )}
 
         {status === "success" && users.length > 0 && (
-          <ul className="search-results">
-            {users.map((resultUser) => (
-              <UserResultItem
-                key={resultUser.username}
-                user={resultUser}
-                currentUsername={currentUsername}
-                onToggleFollow={handleToggleFollow}
-              />
-            ))}
-          </ul>
+          <div className="ds-surface ds-search-panel">
+            <ul className="ds-search-results">
+              {users.map((resultUser) => (
+                <UserResultItem
+                  key={resultUser.username}
+                  user={resultUser}
+                  currentUsername={currentUsername}
+                  onToggleFollow={handleToggleFollow}
+                />
+              ))}
+            </ul>
+          </div>
         )}
       </section>
-    </main>
+    </div>
   );
 };
 
