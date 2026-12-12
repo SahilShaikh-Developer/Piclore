@@ -42,10 +42,6 @@
     min-width: 0;
   }
 
-  a {
-    color: var(--ds-color-accent-text);
-  }
-
   button,
   input,
   textarea {
@@ -57,6 +53,11 @@
     outline: 2px solid var(--ds-color-focus-ring);
     outline-offset: 2px;
   }
+}
+
+/* Zero-specificity scope wrapper so component link classes win over base link color */
+:where([data-ds]) a {
+  color: var(--ds-color-accent-text);
 }
 
 @media (prefers-reduced-motion: reduce) {
