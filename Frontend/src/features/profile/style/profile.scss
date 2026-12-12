@@ -1,106 +1,199 @@
-.profile-page{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    min-height: 100vh;
+.ds-profile-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12);
+}
+
+.ds-profile-container {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+}
+
+.ds-profile-loading,
+.ds-profile-state {
+  width: 100%;
+  padding: var(--ds-space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-3);
+  text-align: center;
+}
+
+.ds-profile-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-3);
+}
+
+.ds-profile-muted {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-color-text-muted);
+}
+
+.ds-profile-error {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-color-error-text);
+}
+
+.ds-btn.ds-profile-back-link {
+  width: fit-content;
+  color: var(--ds-color-accent-text);
+  padding-inline: var(--ds-space-2);
+}
+
+.ds-btn.ds-profile-edit-link {
+  width: fit-content;
+  color: var(--ds-color-text);
+}
+
+.ds-profile-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "avatar title"
+    "avatar actions"
+    "avatar counts"
+    "avatar bio";
+  column-gap: var(--ds-space-6);
+  row-gap: 0;
+  align-items: start;
+}
+
+.ds-profile-avatar-wrap {
+  grid-area: avatar;
+  display: flex;
+  align-items: center;
+}
+
+.ds-profile-username {
+  grid-area: title;
+  font-size: var(--ds-text-2xl);
+  font-weight: var(--ds-font-bold);
+  line-height: var(--ds-leading-tight);
+  color: var(--ds-color-text);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.ds-profile-actions {
+  grid-area: actions;
+  margin-top: var(--ds-space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+}
+
+.ds-profile-follow-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+}
+
+.ds-profile-counts {
+  grid-area: counts;
+  margin-top: var(--ds-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4);
+}
+
+.ds-profile-count-item {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-profile-bio {
+  grid-area: bio;
+  margin-top: var(--ds-space-3);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
+  color: var(--ds-color-text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 60ch;
+}
+
+.ds-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-1);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.ds-profile-grid-item {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-color-border);
+  background-color: var(--ds-color-bg-secondary);
+}
+
+.ds-profile-grid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .ds-profile-page {
+    padding: var(--ds-space-4) var(--ds-space-3) var(--ds-space-6);
+  }
+
+  .ds-profile-container {
+    gap: var(--ds-space-4);
+  }
+
+  .ds-profile-header {
+    grid-template-areas:
+      "avatar title"
+      "counts counts"
+      "bio bio"
+      "actions actions";
+    column-gap: var(--ds-space-4);
+  }
+
+  .ds-profile-avatar-wrap .ds-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: var(--ds-text-lg);
+  }
+
+  .ds-profile-username {
+    align-self: center;
+    font-size: var(--ds-text-xl);
+  }
+
+  .ds-profile-counts {
+    margin-top: var(--ds-space-4);
+  }
+
+  .ds-profile-actions {
+    margin-top: var(--ds-space-4);
     width: 100%;
+  }
 
-    .profile-status{
-        margin-top: 2rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-    }
+  .ds-profile-follow-action {
+    width: 100%;
+  }
 
-    .profile-error{
-        color: #ff6b6b;
-    }
-
-    .profile-actions{
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-    }
-
-    .profile-back-link{
-        color: rgb(250, 245, 245);
-        text-decoration: underline;
-        width: fit-content;
-    }
-
-    .profile-container{
-        max-width: 600px;
-        width: 100%;
-        padding: 1rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-    }
-
-    .profile-header{
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-
-        .profile-avatar{
-            width: 5rem;
-            aspect-ratio: 1/1;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .profile-info{
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-
-        .profile-counts{
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .profile-follow-action{
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.35rem;
-        }
-
-        .profile-follow-error{
-            color: #ff6b6b;
-            font-size: 0.9rem;
-        }
-
-        .profile-edit-link{
-            width: fit-content;
-            margin-top: 0.25rem;
-            font-size: 0.9rem;
-        }
-    }
-
-    .profile-empty{
-        text-align: center;
-    }
-
-    .profile-grid{
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.25rem;
-
-        .profile-grid-item{
-            aspect-ratio: 1/1;
-            overflow: hidden;
-
-            img{
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-            }
-        }
-    }
+  .ds-btn.ds-profile-action-btn,
+  .ds-btn.ds-profile-edit-link {
+    width: 100%;
+  }
 }

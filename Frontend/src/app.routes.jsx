@@ -21,11 +21,11 @@ function AppRoutes(){
         <Routes>
             <Route element={<ProtectedRoute><AppShell/></ProtectedRoute>}>
                 <Route path="/" element={<Feed/>}/>
+                <Route path="/profile/:username" element={<Profile/>}/>
             </Route>
             <Route path="/login" element={<PublicOnlyRoute><Login/></PublicOnlyRoute>}/>
             <Route path="/register" element={<PublicOnlyRoute><Register/></PublicOnlyRoute>}/>
             <Route path="create-post" element={<ProtectedRoute><CreatePost/></ProtectedRoute>}/>
-            <Route path="/profile/:username" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
             <Route path="/settings/profile" element={<ProtectedRoute><EditProfile/></ProtectedRoute>}/>
             <Route path="/search" element={<ProtectedRoute><Search/></ProtectedRoute>}/>
             {import.meta.env.DEV && StyleguidePage && (

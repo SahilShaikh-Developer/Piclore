@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
+import { Avatar, Button } from "../../../design-system";
 import { useAuth } from "../../auth/hooks/useAuth";
-import Nav from "../../shared/components/Nav";
 import { useProfile } from "../hooks/useProfile";
 import "../style/profile.scss";
 
@@ -41,16 +41,23 @@ function FollowButton({ isFollowing, onToggleFollow }) {
   };
 
   return (
-    <div className="profile-follow-action">
-      <button
+    <div className="ds-profile-follow-action">
+      <Button
         type="button"
-        className="button primary-button"
+        variant={isFollowing ? "secondary" : "primary"}
+        size="md"
+        className="ds-profile-action-btn"
         disabled={following}
+        loading={following}
         onClick={handleFollowClick}
       >
         {isFollowing ? "Unfollow" : "Follow"}
-      </button>
-      {followError && <p className="profile-follow-error">{followError}</p>}
+      </Button>
+      {followError && (
+        <p className="ds-profile-error" aria-live="polite">
+          {followError}
+        </p>
+      )}
     </div>
   );
 }
@@ -63,47 +70,54 @@ const Profile = () => {
 
   if (status === "loading") {
     return (
-      <main className="profile-page">
-        <Nav />
-        <p className="profile-status">Loading profile...</p>
-      </main>
+      <div className="ds-profile-page">
+        <div className="ds-profile-container">
+          <div className="ds-profile-loading">
+            <p className="ds-profile-muted">Loading profile...</p>
+          </div>
+        </div>
+      </div>
     );
   }
 
   if (status === "error") {
     return (
-      <main className="profile-page">
-        <Nav />
-        <div className="profile-status">
-          <p className="profile-error">{error}</p>
-          <div className="profile-actions">
-            <button
-              type="button"
-              className="button primary-button"
-              onClick={reload}
-            >
-              Try again
-            </button>
-            <Link className="profile-back-link" to="/">
-              Back to feed
-            </Link>
+      <div className="ds-profile-page">
+        <div className="ds-profile-container">
+          <div className="ds-surface ds-profile-state">
+            <p className="ds-profile-error">{error}</p>
+            <div className="ds-profile-state-actions">
+              <Button type="button" variant="secondary" onClick={reload}>
+                Try again
+              </Button>
+              <Link
+                className="ds-btn ds-btn--ghost ds-btn--sm ds-profile-back-link"
+                to="/"
+              >
+                Back to feed
+              </Link>
+            </div>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (status === "notFound") {
     return (
-      <main className="profile-page">
-        <Nav />
-        <div className="profile-status">
-          <p>User not found</p>
-          <Link className="profile-back-link" to="/">
-            Back to feed
-          </Link>
+      <div className="ds-profile-page">
+        <div className="ds-profile-container">
+          <div className="ds-surface ds-profile-state">
+            <p className="ds-profile-muted">User not found</p>
+            <Link
+              className="ds-btn ds-btn--ghost ds-btn--sm ds-profile-back-link"
+              to="/"
+            >
+              Back to feed
+            </Link>
+          </div>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -114,68 +128,79 @@ const Profile = () => {
   const isOwnProfile = Boolean(user && profile.username === user.username);
 
   return (
-    <main className="profile-page">
-      <Nav />
-      <div className="profile-container">
-        <header className="profile-header">
-          <img
-            className="profile-avatar"
-            src={profile.profileImage}
-            alt={`${profile.username}'s avatar`}
-          />
-          <div className="profile-info">
-            <h1>{profile.username}</h1>
-            <div className="profile-counts">
-              <p className="profile-posts-count">
-                {postsCount} {postsCount === 1 ? "post" : "posts"}
-              </p>
-              <p className="profile-followers-count">
-                {followersCount}{" "}
-                {followersCount === 1 ? "follower" : "followers"}
-              </p>
-              <p className="profile-following-count">
-                {followingCount} following
-              </p>
-            </div>
-            {profile.bio && <p className="profile-bio">{profile.bio}</p>}
-            {canFollow && (
-              <FollowButton
-                key={profile.username}
-                isFollowing={profile.isFollowing}
-                onToggleFollow={handleToggleFollow}
-              />
-            )}
-            {isOwnProfile && (
-              <Link
-                to="/settings/profile"
-                className="button primary-button profile-edit-link"
-                style={{ textDecoration: "none" }}
-              >
-                Edit profile
-              </Link>
-            )}
-            <Link className="profile-back-link" to="/">
-              Back to feed
-            </Link>
+    <div className="ds-profile-page">
+      <div className="ds-profile-container">
+        <Link
+          className="ds-btn ds-btn--ghost ds-btn--sm ds-profile-back-link"
+          to="/"
+        >
+          Back to feed
+        </Link>
+        <header className="ds-profile-header">
+          <div className="ds-profile-avatar-wrap">
+            <Avatar
+              size="xl"
+              ring
+              src={profile.profileImage}
+              alt={`${profile.username}'s avatar`}
+              name={profile.username}
+            />
           </div>
+          <h1 className="ds-profile-username">{profile.username}</h1>
+          {(canFollow || isOwnProfile) && (
+            <div className="ds-profile-actions">
+              {canFollow && (
+                <FollowButton
+                  key={profile.username}
+                  isFollowing={profile.isFollowing}
+                  onToggleFollow={handleToggleFollow}
+                />
+              )}
+              {isOwnProfile && (
+                <Link
+                  to="/settings/profile"
+                  className="ds-btn ds-btn--secondary ds-btn--md ds-profile-edit-link"
+                >
+                  Edit profile
+                </Link>
+              )}
+            </div>
+          )}
+          <div className="ds-profile-counts">
+            <p className="ds-profile-count-item">
+              {postsCount} {postsCount === 1 ? "post" : "posts"}
+            </p>
+            <p className="ds-profile-count-item">
+              {followersCount}{" "}
+              {followersCount === 1 ? "follower" : "followers"}
+            </p>
+            <p className="ds-profile-count-item">
+              {followingCount} following
+            </p>
+          </div>
+          {profile.bio && <p className="ds-profile-bio">{profile.bio}</p>}
         </header>
 
         {posts.length === 0 ? (
-          <p className="profile-empty">No posts yet</p>
+          <div className="ds-surface ds-profile-state">
+            <p className="ds-profile-muted">No posts yet</p>
+          </div>
         ) : (
-          <div className="profile-grid">
+          <ul className="ds-profile-grid">
             {posts.map((post) => (
-              <div className="profile-grid-item" key={post._id}>
+              <li className="ds-profile-grid-item" key={post._id}>
                 <img
+                  className="ds-profile-grid-img"
                   src={post.imgUrl}
+                  loading="lazy"
                   alt={post.caption || `Post by ${profile.username}`}
                 />
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
-    </main>
+    </div>
   );
 };
 
