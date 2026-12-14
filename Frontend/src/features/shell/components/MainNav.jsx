@@ -10,6 +10,7 @@ import {
   Settings,
   User,
 } from "../../../design-system";
+import Logo from "../../../design-system/brand/Logo";
 import { useShellLogout } from "./useShellLogout";
 
 const MainNav = () => {
@@ -46,7 +47,7 @@ const MainNav = () => {
     <>
       <header className="ds-glass ds-glass--medium ds-shell-topbar">
         <div className="ds-shell-topbar-row">
-          <span className="ds-shell-wordmark">Insta</span>
+          <Logo variant="full" size="sm" />
           <IconButton
             variant="ghost"
             size="md"
@@ -67,7 +68,7 @@ const MainNav = () => {
 
       <nav aria-label="Main" className="ds-glass ds-glass--medium ds-shell-nav">
         <div className="ds-shell-nav-brand">
-          <span className="ds-shell-wordmark">Insta</span>
+          <Logo variant="full" size="md" />
         </div>
 
         <ul className="ds-shell-nav-list">

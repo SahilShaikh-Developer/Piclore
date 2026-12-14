@@ -1,0 +1,51 @@
+.ds-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ds-logo--lg {
+  gap: var(--ds-space-3);
+}
+
+.ds-logo__mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ds-logo--sm .ds-logo__mark {
+  width: var(--ds-space-6);
+  height: var(--ds-space-6);
+}
+
+.ds-logo--md .ds-logo__mark {
+  width: var(--ds-space-8);
+  height: var(--ds-space-8);
+}
+
+.ds-logo--lg .ds-logo__mark {
+  width: var(--ds-space-12);
+  height: var(--ds-space-12);
+}
+
+.ds-logo__wordmark {
+  font-family: var(--ds-font-sans);
+  font-weight: var(--ds-font-extrabold);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ds-color-text);
+}
+
+.ds-logo--sm .ds-logo__wordmark {
+  font-size: var(--ds-text-lg);
+}
+
+.ds-logo--md .ds-logo__wordmark {
+  font-size: var(--ds-text-xl);
+}
+
+.ds-logo--lg .ds-logo__wordmark {
+  font-size: var(--ds-text-2xl);
+}
