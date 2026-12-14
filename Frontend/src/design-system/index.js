@@ -17,4 +17,6 @@ export {
   Check,
   Alert,
   LogOut,
+  Eye,
+  EyeOff,
 } from "./icons";

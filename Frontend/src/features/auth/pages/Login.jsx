@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { Button, TextField } from "../../../design-system";
+import { Button, Eye, EyeOff, IconButton, TextField } from "../../../design-system";
 import { useAuth } from "../hooks/useAuth";
 
 const Login = () => {
@@ -8,6 +8,7 @@ const Login = () => {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
@@ -47,10 +48,20 @@ const Login = () => {
           onChange={(e) => {
             setPassword(e.target.value);
           }}
-          type="password"
+          type={showPassword ? "text" : "password"}
           name="password"
           autoComplete="current-password"
           placeholder="Enter password"
+          endAdornment={
+            <IconButton
+              variant="ghost"
+              size="sm"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => setShowPassword((visible) => !visible)}
+            >
+              {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+            </IconButton>
+          }
         />
         <Button
           type="submit"

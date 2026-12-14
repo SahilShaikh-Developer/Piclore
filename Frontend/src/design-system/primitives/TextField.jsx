@@ -11,6 +11,7 @@ const TextField = ({
   className = "",
   rows = 3,
   type = "text",
+  endAdornment,
   ref,
   ...rest
 }) => {
@@ -31,6 +32,30 @@ const TextField = ({
     .filter(Boolean)
     .join(" ");
 
+  const control = multiline ? (
+    <textarea
+      ref={ref}
+      id={fieldId}
+      rows={rows}
+      disabled={disabled}
+      className={controlClasses}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy}
+      {...rest}
+    />
+  ) : (
+    <input
+      ref={ref}
+      id={fieldId}
+      type={type}
+      disabled={disabled}
+      className={controlClasses}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy}
+      {...rest}
+    />
+  );
+
   return (
     <div className={className ? `ds-field ${className}` : "ds-field"}>
       {label && (
@@ -39,28 +64,13 @@ const TextField = ({
         </label>
       )}
 
-      {multiline ? (
-        <textarea
-          ref={ref}
-          id={fieldId}
-          rows={rows}
-          disabled={disabled}
-          className={controlClasses}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
-          {...rest}
-        />
+      {endAdornment ? (
+        <div className="ds-field__control-wrap">
+          {control}
+          <span className="ds-field__end">{endAdornment}</span>
+        </div>
       ) : (
-        <input
-          ref={ref}
-          id={fieldId}
-          type={type}
-          disabled={disabled}
-          className={controlClasses}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
-          {...rest}
-        />
+        control
       )}
 
       {(hint || error || counter !== undefined) && (

@@ -318,6 +318,27 @@
   }
 }
 
+.ds-field__control-wrap {
+  position: relative;
+}
+
+.ds-field__control-wrap .ds-field__control {
+  padding-right: var(--ds-space-12);
+}
+
+.ds-field__end {
+  position: absolute;
+  top: 50%;
+  right: var(--ds-space-2);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+}
+
+[data-ds] .ds-field__control::-ms-reveal {
+  display: none;
+}
+
 .ds-field__footer {
   display: flex;
   align-items: flex-start;
