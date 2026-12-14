@@ -1,6 +1,6 @@
 import { useState } from "react";
-import "../style/form.scss";
 import { Link, useNavigate } from "react-router";
+import { Button, TextField } from "../../../design-system";
 import { useAuth } from "../hooks/useAuth";
 
 const Login = () => {
@@ -12,8 +12,6 @@ const Login = () => {
 
   const navigate = useNavigate();
 
-
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -24,45 +22,59 @@ const Login = () => {
     } else {
       setError(result.message);
     }
-  }
-
+  };
 
   return (
-    <main>
-      <div className="form-container">
-        <h1>Login</h1>
-        <form onSubmit={handleSubmit}>
-          <input
-            value={username}
-            onChange={(e) => {
-              setUsername(e.target.value);
-            }}
-            type="text"
-            name="username"
-            placeholder="Enter username"
-          />
-          <input
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-            }}
-            type="password"
-            name="password"
-            placeholder="Enter password"
-          />
-          <button type="submit" disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
-          </button>
-        </form>
-        {error && <p className="form-error">{error}</p>}
-        <p>
-          Don't have an account?{" "}
-          <Link className="toggleAuthForm" to="/register">
-            Register
-          </Link>
+    <section className="ds-glass ds-glass--medium ds-auth-card">
+      <h1 className="ds-auth-title">Login</h1>
+      <form className="ds-auth-form" onSubmit={handleSubmit}>
+        <TextField
+          label="Username"
+          className="ds-auth-field"
+          value={username}
+          onChange={(e) => {
+            setUsername(e.target.value);
+          }}
+          type="text"
+          name="username"
+          autoComplete="username"
+          placeholder="Enter username"
+        />
+        <TextField
+          label="Password"
+          className="ds-auth-field"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+          }}
+          type="password"
+          name="password"
+          autoComplete="current-password"
+          placeholder="Enter password"
+        />
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          loading={loading}
+          disabled={loading}
+          className="ds-auth-submit"
+        >
+          {loading ? "Logging in..." : "Login"}
+        </Button>
+      </form>
+      {error && (
+        <p className="ds-auth-error" aria-live="polite">
+          {error}
         </p>
-      </div>
-    </main>
+      )}
+      <p className="ds-auth-switch">
+        Don't have an account?{" "}
+        <Link className="ds-auth-link" to="/register">
+          Register
+        </Link>
+      </p>
+    </section>
   );
 };
 

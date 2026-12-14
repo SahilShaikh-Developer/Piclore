@@ -6,6 +6,7 @@ import Feed from "./features/post/pages/Feed"
 import CreatePost from "./features/post/components/CreatePost"
 import ProtectedRoute from "./features/auth/components/ProtectedRoute"
 import PublicOnlyRoute from "./features/auth/components/PublicOnlyRoute"
+import AuthLayout from "./features/auth/components/AuthLayout"
 import Profile from "./features/profile/pages/Profile"
 import EditProfile from "./features/profile/pages/EditProfile"
 import Search from "./features/search/pages/Search"
@@ -26,8 +27,10 @@ function AppRoutes() {
                 <Route path="create-post" element={<CreatePost/>}/>
                 <Route path="/settings/profile" element={<EditProfile/>}/>
             </Route>
-            <Route path="/login" element={<PublicOnlyRoute><Login/></PublicOnlyRoute>}/>
-            <Route path="/register" element={<PublicOnlyRoute><Register/></PublicOnlyRoute>}/>
+            <Route element={<PublicOnlyRoute><AuthLayout/></PublicOnlyRoute>}>
+                <Route path="/login" element={<Login/>}/>
+                <Route path="/register" element={<Register/>}/>
+            </Route>
             {import.meta.env.DEV && StyleguidePage && (
                 <Route
                     path="/styleguide"
