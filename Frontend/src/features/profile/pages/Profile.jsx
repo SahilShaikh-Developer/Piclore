@@ -90,12 +90,6 @@ const Profile = () => {
               <Button type="button" variant="secondary" onClick={reload}>
                 Try again
               </Button>
-              <Link
-                className="ds-btn ds-btn--ghost ds-btn--sm ds-profile-back-link"
-                to="/"
-              >
-                Back to feed
-              </Link>
             </div>
           </div>
         </div>
@@ -109,12 +103,6 @@ const Profile = () => {
         <div className="ds-profile-container">
           <div className="ds-surface ds-profile-state">
             <p className="ds-profile-muted">User not found</p>
-            <Link
-              className="ds-btn ds-btn--ghost ds-btn--sm ds-profile-back-link"
-              to="/"
-            >
-              Back to feed
-            </Link>
           </div>
         </div>
       </div>
@@ -130,12 +118,6 @@ const Profile = () => {
   return (
     <div className="ds-profile-page">
       <div className="ds-profile-container">
-        <Link
-          className="ds-btn ds-btn--ghost ds-btn--sm ds-profile-back-link"
-          to="/"
-        >
-          Back to feed
-        </Link>
         <header className="ds-profile-header">
           <div className="ds-profile-avatar-wrap">
             <Avatar

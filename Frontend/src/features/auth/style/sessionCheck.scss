@@ -1,0 +1,15 @@
+.ds-session-check {
+  width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-space-6) var(--ds-space-4);
+}
+
+.ds-session-check__title {
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-font-medium);
+  color: var(--ds-color-text-muted);
+}

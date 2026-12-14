@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router";
 import {
   Button,
   Search as SearchIcon,
@@ -26,12 +25,6 @@ const Search = () => {
       <section className="ds-search-container">
         <div className="ds-search-header">
           <h1 className="ds-search-title">Search users</h1>
-          <Link
-            className="ds-btn ds-btn--ghost ds-btn--sm ds-search-back-link"
-            to="/"
-          >
-            Back to feed
-          </Link>
         </div>
 
         <div className="ds-search-field-wrap" role="search">

@@ -1,13 +1,14 @@
 import { Navigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+import "../style/sessionCheck.scss";
 
 const PublicOnlyRoute = ({ children }) => {
   const { user, authChecked } = useAuth();
 
   if (!authChecked) {
     return (
-      <main>
-        <h1>Loading...</h1>
+      <main className="ds-session-check">
+        <h1 className="ds-session-check__title">Loading...</h1>
       </main>
     );
   }
