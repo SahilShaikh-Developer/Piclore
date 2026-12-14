@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link, useNavigate } from "react-router";
-import Nav from "../../shared/components/Nav";
+import { Avatar, Button, TextField } from "../../../design-system";
 import { useEditProfile } from "../hooks/useEditProfile";
 import "../style/editProfile.scss";
 
@@ -52,75 +52,96 @@ const EditProfile = () => {
   };
 
   return (
-    <main className="edit-profile-page">
-      <Nav />
-      <section className="edit-profile-container">
-        <h1>Edit profile</h1>
+    <div className="ds-edit-profile-page">
+      <section className="ds-edit-profile-container">
+        <h1 className="ds-edit-profile-title">Edit profile</h1>
 
-        <form className="edit-profile-form" onSubmit={handleSubmit}>
-          <div className="edit-profile-avatar-section">
-            <img
-              className="edit-profile-avatar"
-              src={previewUrl || user.profileImage}
-              alt={`${user.username}'s avatar`}
-            />
-            <div className="edit-profile-file-controls">
-              <label htmlFor="avatar">Profile picture</label>
-              <input
-                ref={fileInputRef}
-                id="avatar"
-                type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
-                disabled={saving}
-                onChange={handleFileChange}
+        <div className="ds-surface ds-edit-profile-panel">
+          <form className="ds-edit-profile-form" onSubmit={handleSubmit}>
+            <div className="ds-edit-profile-avatar-row">
+              <Avatar
+                size="xl"
+                ring
+                src={previewUrl || user.profileImage}
+                alt={`${user.username}'s avatar`}
+                name={user.username}
               />
-              <p className="edit-profile-helper">
-                JPEG, PNG, WebP or GIF, up to 5 MB
-              </p>
-              {file && (
-                <button
-                  type="button"
-                  className="edit-profile-clear-btn"
+              <div className="ds-edit-profile-file-controls">
+                <label className="ds-edit-profile-label" htmlFor="avatar">
+                  Profile picture
+                </label>
+                <input
+                  ref={fileInputRef}
+                  id="avatar"
+                  className="ds-edit-profile-file-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
                   disabled={saving}
-                  onClick={handleClearFile}
-                >
-                  Clear selected
-                </button>
-              )}
-              {fileError && <p className="edit-profile-error">{fileError}</p>}
+                  onChange={handleFileChange}
+                />
+                <p className="ds-edit-profile-helper">
+                  JPEG, PNG, WebP or GIF, up to 5 MB
+                </p>
+                {file && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="ds-edit-profile-clear-btn"
+                    disabled={saving}
+                    onClick={handleClearFile}
+                  >
+                    Clear selected
+                  </Button>
+                )}
+                {fileError && (
+                  <p className="ds-edit-profile-error" aria-live="polite">
+                    {fileError}
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
 
-          <div className="edit-profile-field">
-            <label htmlFor="bio">Bio</label>
-            <textarea
-              id="bio"
+            <TextField
+              multiline
               rows={4}
+              id="bio"
+              label="Bio"
               maxLength={150}
               value={bio}
               disabled={saving}
+              counter={`${bio.length}/150`}
               onChange={(e) => setBio(e.target.value)}
             />
-            <p className="edit-profile-counter">{bio.length}/150</p>
-          </div>
 
-          <div className="edit-profile-actions">
-            <button
-              type="submit"
-              className="button primary-button"
-              disabled={!canSave}
-            >
-              {saving ? "Saving..." : "Save"}
-            </button>
-            <Link className="edit-profile-cancel" to={profilePath}>
-              Cancel
-            </Link>
-          </div>
+            {saveError && (
+              <p className="ds-edit-profile-error" aria-live="polite">
+                {saveError}
+              </p>
+            )}
 
-          {saveError && <p className="edit-profile-error">{saveError}</p>}
-        </form>
+            <div className="ds-edit-profile-actions">
+              <Link
+                className="ds-btn ds-btn--secondary ds-btn--md ds-edit-profile-cancel"
+                to={profilePath}
+              >
+                Cancel
+              </Link>
+              <Button
+                type="submit"
+                variant="primary"
+                size="md"
+                loading={saving}
+                disabled={!canSave}
+                className="ds-edit-profile-save"
+              >
+                {saving ? "Saving..." : "Save"}
+              </Button>
+            </div>
+          </form>
+        </div>
       </section>
-    </main>
+    </div>
   );
 };
 

@@ -1,115 +1,152 @@
-.edit-profile-page {
+.ds-edit-profile-page {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   align-items: center;
-  min-height: 100vh;
+  padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12);
+}
+
+.ds-edit-profile-container {
   width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
 
-  .edit-profile-container {
-    max-width: 600px;
-    width: 100%;
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
+.ds-edit-profile-title {
+  font-size: var(--ds-text-2xl);
+  font-weight: var(--ds-font-bold);
+  line-height: var(--ds-leading-tight);
+  color: var(--ds-color-text);
+}
 
-  .edit-profile-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
+.ds-edit-profile-panel {
+  width: 100%;
+  padding: var(--ds-space-6);
+}
 
-  .edit-profile-avatar-section {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
+.ds-edit-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
 
-  .edit-profile-avatar {
-    width: 5rem;
-    aspect-ratio: 1/1;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
+.ds-edit-profile-avatar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-5);
+}
 
-  .edit-profile-file-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
+.ds-edit-profile-file-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  flex: 1;
+}
 
-  .edit-profile-helper {
-    font-size: 0.85rem;
-    opacity: 0.75;
-  }
+.ds-edit-profile-label {
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-medium);
+  color: var(--ds-color-text-secondary);
+}
 
-  .edit-profile-clear-btn {
-    width: fit-content;
-    padding: 0.25rem 0.6rem;
-    border-radius: 0.35rem;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background-color: transparent;
-    color: rgb(250, 245, 245);
-    font-size: 0.85rem;
+.ds-edit-profile-file-input {
+  width: 100%;
+  max-width: 100%;
+  font-size: var(--ds-text-sm);
+  color: var(--ds-color-text-secondary);
+  border-radius: var(--ds-radius-md);
+
+  &::file-selector-button {
+    min-height: 40px;
+    padding: 0 var(--ds-space-4);
+    margin-right: var(--ds-space-3);
+    border: 1px solid var(--ds-color-border-strong);
+    border-radius: var(--ds-radius-md);
+    background-color: var(--ds-color-surface);
+    color: var(--ds-color-text);
+    font-family: inherit;
+    font-size: var(--ds-text-sm);
+    font-weight: var(--ds-font-semibold);
     cursor: pointer;
-
-    &:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    transition:
+      background-color var(--ds-duration-fast) var(--ds-ease-standard),
+      border-color var(--ds-duration-fast) var(--ds-ease-standard);
   }
 
-  .edit-profile-field {
-    display: flex;
+  &:hover:not(:disabled)::file-selector-button {
+    background-color: var(--ds-color-surface-hover);
+    border-color: var(--ds-color-accent);
+  }
+
+  &:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+  }
+
+  &:disabled::file-selector-button {
+    cursor: not-allowed;
+  }
+}
+
+.ds-edit-profile-helper {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-color-text-muted);
+}
+
+.ds-edit-profile-page .ds-edit-profile-clear-btn {
+  width: fit-content;
+}
+
+.ds-edit-profile-error {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-color-error-text);
+}
+
+.ds-edit-profile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-3);
+}
+
+.ds-edit-profile-page .ds-edit-profile-cancel,
+.ds-edit-profile-page .ds-edit-profile-save {
+  width: fit-content;
+}
+
+@media (max-width: 600px) {
+  .ds-edit-profile-page {
+    padding: var(--ds-space-4) var(--ds-space-3) var(--ds-space-6);
+  }
+
+  .ds-edit-profile-container {
+    gap: var(--ds-space-4);
+  }
+
+  .ds-edit-profile-title {
+    font-size: var(--ds-text-xl);
+  }
+
+  .ds-edit-profile-panel {
+    padding: var(--ds-space-4);
+  }
+
+  .ds-edit-profile-avatar-row {
     flex-direction: column;
-    gap: 0.4rem;
-
-    textarea {
-      width: 100%;
-      padding: 0.65rem 0.9rem;
-      border-radius: 0.5rem;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background-color: #262626;
-      color: rgb(250, 245, 245);
-      font-family: inherit;
-      font-size: 1rem;
-      resize: vertical;
-      outline: none;
-
-      &:disabled {
-        opacity: 0.6;
-      }
-    }
+    align-items: flex-start;
+    gap: var(--ds-space-4);
   }
 
-  .edit-profile-counter {
-    font-size: 0.85rem;
-    opacity: 0.75;
-    align-self: flex-end;
+  .ds-edit-profile-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .edit-profile-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-  }
-
-  .edit-profile-cancel {
-    color: rgb(250, 245, 245);
-    text-decoration: underline;
-    width: fit-content;
-  }
-
-  .edit-profile-error {
-    color: #ff6b6b;
-    font-size: 0.9rem;
+  .ds-edit-profile-page .ds-edit-profile-cancel,
+  .ds-edit-profile-page .ds-edit-profile-save {
+    width: 100%;
   }
 }
