@@ -72,7 +72,7 @@
     background: linear-gradient(
       135deg,
       var(--ds-color-accent-fill-hover) 0%,
-      var(--ds-blue-800) 100%
+      var(--ds-color-accent-fill-deep) 100%
     );
     border-color: var(--ds-color-electric);
   }
@@ -281,7 +281,7 @@
   min-height: 42px;
   padding: var(--ds-space-2) var(--ds-space-3);
   border-radius: var(--ds-radius-md);
-  border: 1px solid var(--ds-color-border);
+  border: 1px solid var(--ds-color-field-border);
   background-color: var(--ds-color-surface);
   color: var(--ds-color-text);
   font-size: var(--ds-text-sm);
@@ -295,7 +295,7 @@
   }
 
   &:hover:not(:disabled) {
-    border-color: var(--ds-color-border-strong);
+    border-color: var(--ds-color-field-border-hover);
   }
 
   &:disabled {

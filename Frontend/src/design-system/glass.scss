@@ -39,12 +39,12 @@
       transparent 48%
     );
     -webkit-mask:
-      linear-gradient(var(--ds-slate-50) 0 0) content-box,
-      linear-gradient(var(--ds-slate-50) 0 0);
+      linear-gradient(var(--ds-color-text) 0 0) content-box,
+      linear-gradient(var(--ds-color-text) 0 0);
     -webkit-mask-composite: xor;
     mask:
-      linear-gradient(var(--ds-slate-50) 0 0) content-box,
-      linear-gradient(var(--ds-slate-50) 0 0);
+      linear-gradient(var(--ds-color-text) 0 0) content-box,
+      linear-gradient(var(--ds-color-text) 0 0);
     mask-composite: exclude;
     pointer-events: none;
   }
@@ -54,7 +54,7 @@
   background: linear-gradient(
     180deg,
     var(--ds-color-surface) 0%,
-    var(--ds-white-04) 100%
+    var(--ds-color-surface-end) 100%
   );
   box-shadow: var(--ds-shadow-sm);
 }

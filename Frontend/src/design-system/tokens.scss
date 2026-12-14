@@ -87,10 +87,10 @@
   --ds-blur-strong: 28px;
 
   /* Shadows */
-  --ds-shadow-sm: 0 2px 8px var(--ds-black-55);
-  --ds-shadow-md: 0 12px 32px var(--ds-black-55);
+  --ds-shadow-sm: 0 2px 8px var(--ds-color-shadow);
+  --ds-shadow-md: 0 12px 32px var(--ds-color-shadow);
   --ds-shadow-lg: 0 24px 56px var(--ds-black-72);
-  --ds-shadow-glow: 0 8px 28px var(--ds-blue-glow-25);
+  --ds-shadow-glow: 0 8px 28px var(--ds-color-glow);
 
   /* Z-index layers */
   --ds-z-base: 1;
@@ -112,12 +112,15 @@
   --ds-color-bg-fallback: var(--ds-navy-800);
 
   --ds-color-surface: var(--ds-white-06);
+  --ds-color-surface-end: var(--ds-white-04);
   --ds-color-surface-hover: var(--ds-white-09);
   --ds-color-glass-subtle: var(--ds-white-06);
   --ds-color-glass-medium: var(--ds-white-09);
   --ds-color-glass-strong: var(--ds-white-12);
   --ds-color-border: var(--ds-white-12);
   --ds-color-border-strong: var(--ds-white-18);
+  --ds-color-field-border: rgba(255, 255, 255, 0.39);
+  --ds-color-field-border-hover: rgba(255, 255, 255, 0.55);
   --ds-color-light-edge: var(--ds-cyan-glow-28);
 
   --ds-color-text: var(--ds-slate-50);
@@ -127,8 +130,10 @@
   --ds-color-accent: var(--ds-blue-500);
   --ds-color-accent-fill: var(--ds-blue-600);
   --ds-color-accent-fill-hover: var(--ds-blue-700);
+  --ds-color-accent-fill-deep: var(--ds-blue-800);
   --ds-color-accent-text: var(--ds-blue-400);
   --ds-color-electric: var(--ds-blue-400);
+  --ds-color-nav-active-text: #85BAFC;
   --ds-color-cyan: var(--ds-cyan-400);
   --ds-color-glow: var(--ds-blue-glow-25);
   --ds-color-focus-ring: var(--ds-cyan-400);
@@ -139,11 +144,12 @@
   --ds-color-like-border: var(--ds-like-border-36);
   --ds-color-success: var(--ds-green-500);
   --ds-color-error: var(--ds-red-500);
-  --ds-color-error-text: var(--ds-red-400);
+  --ds-color-error-text: #FA8A8A;
   --ds-color-danger-fill: var(--ds-red-600);
   --ds-color-danger-fill-hover: var(--ds-red-700);
 
   --ds-color-backdrop: var(--ds-black-72);
+  --ds-color-shadow: var(--ds-black-55);
   --ds-color-ambient-blue: var(--ds-blue-glow-14);
   --ds-color-ambient-cyan: var(--ds-cyan-glow-12);
   --ds-color-preview-grad-start: var(--ds-navy-900);
@@ -151,7 +157,8 @@
   --ds-color-preview-grad-end: var(--ds-blue-600);
 }
 
-[data-ds][data-theme="dark"] {
+[data-ds][data-theme="dark"],
+:root[data-theme="dark"] {
   color-scheme: dark;
   --ds-color-bg: var(--ds-navy-950);
   --ds-color-bg-secondary: var(--ds-navy-900);
@@ -159,12 +166,15 @@
   --ds-color-bg-fallback: var(--ds-navy-800);
 
   --ds-color-surface: var(--ds-white-06);
+  --ds-color-surface-end: var(--ds-white-04);
   --ds-color-surface-hover: var(--ds-white-09);
   --ds-color-glass-subtle: var(--ds-white-06);
   --ds-color-glass-medium: var(--ds-white-09);
   --ds-color-glass-strong: var(--ds-white-12);
   --ds-color-border: var(--ds-white-12);
   --ds-color-border-strong: var(--ds-white-18);
+  --ds-color-field-border: rgba(255, 255, 255, 0.39);
+  --ds-color-field-border-hover: rgba(255, 255, 255, 0.55);
   --ds-color-light-edge: var(--ds-cyan-glow-28);
 
   --ds-color-text: var(--ds-slate-50);
@@ -174,8 +184,10 @@
   --ds-color-accent: var(--ds-blue-500);
   --ds-color-accent-fill: var(--ds-blue-600);
   --ds-color-accent-fill-hover: var(--ds-blue-700);
+  --ds-color-accent-fill-deep: var(--ds-blue-800);
   --ds-color-accent-text: var(--ds-blue-400);
   --ds-color-electric: var(--ds-blue-400);
+  --ds-color-nav-active-text: #85BAFC;
   --ds-color-cyan: var(--ds-cyan-400);
   --ds-color-glow: var(--ds-blue-glow-25);
   --ds-color-focus-ring: var(--ds-cyan-400);
@@ -186,14 +198,69 @@
   --ds-color-like-border: var(--ds-like-border-36);
   --ds-color-success: var(--ds-green-500);
   --ds-color-error: var(--ds-red-500);
-  --ds-color-error-text: var(--ds-red-400);
+  --ds-color-error-text: #FA8A8A;
   --ds-color-danger-fill: var(--ds-red-600);
   --ds-color-danger-fill-hover: var(--ds-red-700);
 
   --ds-color-backdrop: var(--ds-black-72);
+  --ds-color-shadow: var(--ds-black-55);
   --ds-color-ambient-blue: var(--ds-blue-glow-14);
   --ds-color-ambient-cyan: var(--ds-cyan-glow-12);
   --ds-color-preview-grad-start: var(--ds-navy-900);
   --ds-color-preview-grad-mid: var(--ds-blue-800);
   --ds-color-preview-grad-end: var(--ds-blue-600);
+}
+
+[data-ds][data-theme="light"],
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ds-color-bg: #F3F7FC;
+  --ds-color-bg-secondary: #E9EFF8;
+  --ds-color-bg-elevated: #FFFFFF;
+  --ds-color-bg-fallback: #FFFFFF;
+
+  --ds-color-surface: rgba(255, 255, 255, 0.72);
+  --ds-color-surface-end: rgba(255, 255, 255, 0.56);
+  --ds-color-surface-hover: rgba(255, 255, 255, 0.92);
+  --ds-color-glass-subtle: rgba(255, 255, 255, 0.55);
+  --ds-color-glass-medium: rgba(255, 255, 255, 0.68);
+  --ds-color-glass-strong: rgba(255, 255, 255, 0.80);
+  --ds-color-border: rgba(11, 26, 58, 0.10);
+  --ds-color-border-strong: rgba(11, 26, 58, 0.55);
+  --ds-color-field-border: rgba(11, 26, 58, 0.55);
+  --ds-color-field-border-hover: #1D4ED8;
+  --ds-color-light-edge: rgba(37, 99, 235, 0.35);
+
+  --ds-color-text: #0B1A3A;
+  --ds-color-text-secondary: #33466B;
+  --ds-color-text-muted: #4D5C79;
+
+  --ds-color-accent: #1D4ED8;
+  --ds-color-accent-fill: #2563EB;
+  --ds-color-accent-fill-hover: #1D4ED8;
+  --ds-color-accent-fill-deep: #1E40AF;
+  --ds-color-accent-text: #1D4ED8;
+  --ds-color-electric: #1D4ED8;
+  --ds-color-nav-active-text: #1D4ED8;
+  --ds-color-cyan: #0891B2;
+  --ds-color-glow: rgba(37, 99, 235, 0.16);
+  --ds-color-focus-ring: #2563EB;
+  --ds-color-on-accent: #FFFFFF;
+
+  --ds-color-like: #E11D48;
+  --ds-color-like-bg: rgba(225, 29, 72, 0.10);
+  --ds-color-like-border: rgba(225, 29, 72, 0.35);
+  --ds-color-success: #166534;
+  --ds-color-error: #DC2626;
+  --ds-color-error-text: #B91C1C;
+  --ds-color-danger-fill: #DC2626;
+  --ds-color-danger-fill-hover: #B91C1C;
+
+  --ds-color-backdrop: rgba(11, 26, 58, 0.28);
+  --ds-color-shadow: rgba(11, 26, 58, 0.12);
+  --ds-color-ambient-blue: rgba(59, 130, 246, 0.16);
+  --ds-color-ambient-cyan: rgba(34, 211, 238, 0.14);
+  --ds-color-preview-grad-start: #E9EFF8;
+  --ds-color-preview-grad-mid: #DBEAFE;
+  --ds-color-preview-grad-end: #BFDBFE;
 }

@@ -23,6 +23,8 @@ import {
 import {
   avatarSampleSvg,
   colorGroups,
+  contrastAuditDate,
+  contrastAuditRows,
   typeSamples,
 } from "./styleguideData";
 
@@ -42,6 +44,7 @@ const iconList = [
 ];
 
 const StyleguidePage = () => {
+  const [theme, setTheme] = useState("dark");
   const [liked, setLiked] = useState(true);
   const [bookmarked, setBookmarked] = useState(false);
   const [captionValue, setCaptionValue] = useState("Evening reflections along the harbor");
@@ -50,11 +53,35 @@ const StyleguidePage = () => {
   const [modalReply, setModalReply] = useState("");
 
   return (
-    <div data-ds="" data-theme="dark">
+    <div data-ds="" data-theme={theme}>
       <div className="ds-ambient-bg" aria-hidden="true" />
       <main className="ds-styleguide">
         <header className="ds-sg-hero">
-          <span className="ds-sg-wordmark">insta glass system</span>
+          <div className="ds-sg-hero-bar">
+            <span className="ds-sg-wordmark">insta glass system</span>
+            <div
+              className="ds-surface ds-sg-theme-switch"
+              role="group"
+              aria-label="Preview theme"
+            >
+              <button
+                type="button"
+                className={`ds-sg-theme-btn${theme === "dark" ? " is-active" : ""}`}
+                aria-pressed={theme === "dark"}
+                onClick={() => setTheme("dark")}
+              >
+                Dark
+              </button>
+              <button
+                type="button"
+                className={`ds-sg-theme-btn${theme === "light" ? " is-active" : ""}`}
+                aria-pressed={theme === "light"}
+                onClick={() => setTheme("light")}
+              >
+                Light
+              </button>
+            </div>
+          </div>
           <h1 className="ds-sg-hero-title">Dark Blue Glassmorphism</h1>
           <p className="ds-sg-hero-copy">
             Centralized CSS tokens, tiered blur surfaces, and accessible UI primitives built for the social app redesign.
@@ -91,7 +118,9 @@ const StyleguidePage = () => {
                       <div className="ds-sg-swatch-meta">
                         <span className="ds-sg-swatch-label">{item.label}</span>
                         <span className="ds-sg-token-name">{item.token}</span>
-                        <span className="ds-sg-token-value">{item.value}</span>
+                        <span className="ds-sg-token-value">
+                          {theme === "light" ? item.light : item.dark}
+                        </span>
                       </div>
                     </div>
                   ))}
@@ -260,6 +289,16 @@ const StyleguidePage = () => {
               counter={`${captionValue.length}/150`}
             />
           </div>
+          <div className="ds-sg-feedback-row">
+            <p className="ds-surface ds-sg-feedback ds-sg-feedback--error" role="status">
+              <Alert size={16} />
+              <span>Unable to save changes. Check highlighted fields.</span>
+            </p>
+            <p className="ds-surface ds-sg-feedback ds-sg-feedback--success" role="status">
+              <Check size={16} />
+              <span>Profile settings updated.</span>
+            </p>
+          </div>
         </section>
 
         <section className="ds-sg-section">
@@ -385,6 +424,39 @@ const StyleguidePage = () => {
             </article>
           </div>
         </section>
+
+        <section className="ds-sg-section">
+          <div className="ds-sg-section-head">
+            <h2>Contrast Audit</h2>
+            <p>
+              Static WCAG contrast verification (audited {contrastAuditDate}) using sRGB alpha compositing over base canvas, translucent layers, and ambient orbs.
+            </p>
+          </div>
+          <div className="ds-surface ds-sg-contrast-wrap">
+            <table className="ds-sg-contrast-table">
+              <thead>
+                <tr>
+                  <th scope="col">Pair</th>
+                  <th scope="col">Background</th>
+                  <th scope="col">Threshold</th>
+                  <th scope="col">Light</th>
+                  <th scope="col">Dark</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contrastAuditRows.map((row) => (
+                  <tr key={`${row.pair}-${row.background}`}>
+                    <td>{row.pair}</td>
+                    <td>{row.background}</td>
+                    <td>{row.min}</td>
+                    <td>{row.light}</td>
+                    <td>{row.dark}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </main>
 
       <Modal
@@ -392,6 +464,7 @@ const StyleguidePage = () => {
         onClose={() => setModalOpen(false)}
         title="Comments Preview"
         size="md"
+        theme={theme}
       >
         <div className="ds-sg-modal-stack">
           <TextField
