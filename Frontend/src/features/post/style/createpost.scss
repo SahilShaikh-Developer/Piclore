@@ -1,13 +1,87 @@
-.post-image-label{
-    background-color: white;
-    color: black;
-    padding-inline: 1rem;
-    padding-block: 0.5rem;
-    border-radius: 1rem;
-    cursor: pointer;
+.ds-create-post-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12);
 }
 
-.create-post-error{
-    color: #ff6b6b;
-    font-size: 0.9rem;
+.ds-create-post-container {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
+
+.ds-create-post-title {
+  font-size: var(--ds-text-2xl);
+  font-weight: var(--ds-font-bold);
+  line-height: var(--ds-leading-tight);
+  color: var(--ds-color-text);
+}
+
+.ds-create-post-panel {
+  width: 100%;
+  padding: var(--ds-space-6);
+}
+
+.ds-create-post-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
+
+.ds-create-post-picker-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+}
+
+.ds-btn.ds-create-post-picker {
+  width: fit-content;
+  color: var(--ds-color-text);
+}
+
+.ds-create-post-filename {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.ds-create-post-error {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-color-error-text);
+}
+
+.ds-create-post-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+  .ds-create-post-page {
+    padding: var(--ds-space-4) var(--ds-space-3) var(--ds-space-6);
+  }
+
+  .ds-create-post-container {
+    gap: var(--ds-space-4);
+  }
+
+  .ds-create-post-title {
+    font-size: var(--ds-text-xl);
+  }
+
+  .ds-create-post-panel {
+    padding: var(--ds-space-4);
+  }
+
+  .ds-create-post-actions {
+    width: 100%;
+  }
+
+  .ds-btn.ds-create-post-submit {
+    width: 100%;
+  }
 }
