@@ -40,12 +40,15 @@ const CreatePost = () => {
         <div className="ds-surface ds-create-post-panel">
           <form className="ds-create-post-form" onSubmit={handleSubmit}>
             <div className="ds-create-post-picker-group">
-              <label
-                className="ds-btn ds-btn--secondary ds-btn--md ds-create-post-picker"
-                htmlFor="postImage"
+              <Button
+                type="button"
+                variant="secondary"
+                size="md"
+                className="ds-create-post-picker"
+                onClick={() => postImageInputFieldRef.current?.click()}
               >
                 Select Image
-              </label>
+              </Button>
               <input
                 ref={postImageInputFieldRef}
                 hidden
@@ -71,6 +74,7 @@ const CreatePost = () => {
               multiline
               rows={4}
               label="Caption"
+              className="ds-create-post-caption"
               name="caption"
               id="caption"
               placeholder="Enter Caption"
