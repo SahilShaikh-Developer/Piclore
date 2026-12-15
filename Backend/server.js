@@ -1,10 +1,15 @@
-require("dotenv").config();
-const app = require("./src/app");
+require("dotenv").config({ quiet: true });
+const { config, validateEnv } = require("./src/config/env");
 
+validateEnv();
+
+const app = require("./src/app");
 const connectToDB = require("./src/config/database");
 
-connectToDB();
+connectToDB().catch((err) => {
+  console.error("Database connection failed:", err?.name || "Error");
+});
 
-app.listen(3000, () => {
-  console.log("server is running on port 3000");
+app.listen(config.port, () => {
+  console.log(`Server running on port ${config.port}`);
 });

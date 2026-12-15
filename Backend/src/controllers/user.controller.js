@@ -1,12 +1,8 @@
 const followModel = require("../models/follow.model");
 const postModel = require("../models/post.model");
 const userModel = require("../models/user.model");
-const ImageKit = require("@imagekit/nodejs");
 const { toFile } = require("@imagekit/nodejs");
-
-const imageKit = new ImageKit({
-  privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
-});
+const { getImageKitClient } = require("../config/imagekit");
 
 async function validateTargetUser(req, res, selfErrorMessage) {
   const followerUsername = req.user.username;
@@ -254,7 +250,7 @@ async function updateMyProfileController(req, res) {
   let profileImage;
   if (hasAvatar) {
     try {
-      const file = await imageKit.files.upload({
+      const file = await getImageKitClient().files.upload({
         file: await toFile(Buffer.from(req.file.buffer), "file"),
         fileName: "avatar",
         folder: "insta-clone-avatars",

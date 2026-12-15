@@ -1,10 +1,8 @@
 const express = require("express");
-const multer = require("multer");
 const postController = require("../controllers/post.controller");
 const commentController = require("../controllers/comment.controller");
 const identifyUser = require("../middlewares/auth.middleware");
-const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
+const { postImageUpload } = require("../middlewares/upload.middleware");
 
 const postRouter = express.Router();
 
@@ -15,7 +13,8 @@ const postRouter = express.Router();
 
 postRouter.post(
   "/",
-  upload.single("image"),identifyUser,
+  identifyUser,
+  postImageUpload,
   postController.createPostController,
 );
 

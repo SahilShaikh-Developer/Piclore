@@ -1,16 +1,12 @@
 const mongoose = require("mongoose");
 const postModel = require("../models/post.model");
-const ImageKit = require("@imagekit/nodejs");
 const { toFile } = require("@imagekit/nodejs");
-const jwt = require("jsonwebtoken");
+const { getImageKitClient } = require("../config/imagekit");
+const { isValidObjectId } = require("../utils/objectId");
 const likeModel = require("../models/like.model");
 const followModel = require("../models/follow.model");
 const userModel = require("../models/user.model");
 const commentModel = require("../models/comment.model");
-
-const imageKit = new ImageKit({
-  privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
-});
 
 async function createPostController(req, res) {
   if (!req.file) {
@@ -19,14 +15,14 @@ async function createPostController(req, res) {
     });
   }
 
-  const file = await imageKit.files.upload({
+  const file = await getImageKitClient().files.upload({
     file: await toFile(Buffer.from(req.file.buffer), "file"),
     fileName: "test",
     folder: "insta-clone-posts",
   });
 
   const post = await postModel.create({
-    caption: req.body.caption,
+    caption: req.body?.caption,
     imgUrl: file.url,
     user: req.user.id,
   });
@@ -53,6 +49,12 @@ async function getPostDetailsController(req, res) {
   const userId = req.user.id;
   const postId = req.params.postId;
 
+  if (!isValidObjectId(postId)) {
+    return res.status(400).json({
+      message: "Invalid id",
+    });
+  }
+
   const post = await postModel.findById(postId);
 
   if (!post) {
@@ -61,7 +63,7 @@ async function getPostDetailsController(req, res) {
     });
   }
 
-  const isValidUser = post.user.toString() === userId;
+  const isValidUser = post.user?.toString() === String(userId);
 
   if (!isValidUser) {
     return res.status(403).json({
@@ -76,9 +78,9 @@ async function getPostDetailsController(req, res) {
 }
 
 async function validateTargetPost(postId, res) {
-  if (!/^[0-9a-fA-F]{24}$/.test(postId) || !mongoose.isValidObjectId(postId)) {
+  if (!isValidObjectId(postId)) {
     res.status(400).json({
-      message: "Invalid post id",
+      message: "Invalid id",
     });
     return null;
   }
@@ -168,11 +170,7 @@ async function getFeedController(req, res) {
 
   let cursorId = null;
   if (rawCursor !== undefined) {
-    if (
-      typeof rawCursor !== "string" ||
-      !/^[0-9a-fA-F]{24}$/.test(rawCursor) ||
-      !mongoose.isValidObjectId(rawCursor)
-    ) {
+    if (!isValidObjectId(rawCursor)) {
       return res.status(400).json({
         message: "Invalid cursor",
       });
@@ -186,7 +184,7 @@ async function getFeedController(req, res) {
 
   if (mode === undefined || mode === "following") {
     let viewerId = null;
-    if (user.id && /^[0-9a-fA-F]{24}$/.test(String(user.id))) {
+    if (user.id && isValidObjectId(String(user.id))) {
       viewerId = new mongoose.Types.ObjectId(String(user.id));
     } else {
       const viewerDoc = await userModel

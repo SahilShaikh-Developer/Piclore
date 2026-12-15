@@ -1,14 +1,7 @@
 const mongoose = require("mongoose");
 const commentModel = require("../models/comment.model");
 const { validateTargetPost } = require("./post.controller");
-
-function isValidObjectId(id) {
-  return (
-    typeof id === "string" &&
-    /^[0-9a-fA-F]{24}$/.test(id) &&
-    mongoose.isValidObjectId(id)
-  );
-}
+const { isValidObjectId } = require("../utils/objectId");
 
 function formatComment(comment, postOwnerId, viewerId) {
   const commentUserId = comment.user?._id?.toString();
@@ -127,17 +120,21 @@ async function addCommentController(req, res) {
 }
 
 async function deleteCommentController(req, res) {
+  if (
+    !isValidObjectId(req.params.postId) ||
+    !isValidObjectId(req.params.commentId)
+  ) {
+    return res.status(400).json({
+      message: "Invalid id",
+    });
+  }
+
   const post = await validateTargetPost(req.params.postId, res);
   if (!post) {
     return;
   }
 
   const commentId = req.params.commentId;
-  if (!isValidObjectId(commentId)) {
-    return res.status(400).json({
-      message: "Invalid comment id",
-    });
-  }
 
   const comment = await commentModel
     .findOne({ _id: commentId, post: post._id })

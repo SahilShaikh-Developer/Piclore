@@ -1,8 +1,18 @@
 const userModel = require("../models/user.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const { config, cookieOptions } = require("../config/env");
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RESERVED_USERNAMES = new Set([
+  "me",
+  "search",
+  "login",
+  "register",
+  "logout",
+  "api",
+  "admin",
+]);
 
 async function registerController(req, res) {
   const { username, email, password, bio, profileImage } = req.body || {};
@@ -14,6 +24,11 @@ async function registerController(req, res) {
   }
 
   const trimmedUsername = username.trim();
+  if (RESERVED_USERNAMES.has(trimmedUsername.toLowerCase())) {
+    return res.status(400).json({
+      message: "This username is not available",
+    });
+  }
   if (trimmedUsername.length < 3) {
     return res.status(400).json({
       message: "Username must be at least 3 characters",
@@ -83,15 +98,17 @@ async function registerController(req, res) {
   });
 
   const token = jwt.sign(
-    { 
-      id: user._id ,
-      username:user.username
+    {
+      id: user._id,
+      username: user.username,
+    },
+    config.jwtSecret,
+    {
+      expiresIn: "1d",
+    },
+  );
 
-    }, process.env.JWT_SECRET, {
-    expiresIn: "1d",
-  });
-
-  res.cookie("token", token);
+  res.cookie("token", token, cookieOptions);
 
   res.status(201).json({
     message: "User registered successfully",
@@ -147,15 +164,15 @@ async function loginController(req, res) {
   const token = jwt.sign(
     {
       id: user._id,
-      username:user.username
+      username: user.username,
     },
-    process.env.JWT_SECRET,
+    config.jwtSecret,
     {
       expiresIn: "1d",
     },
   );
 
-  res.cookie("token", token);
+  res.cookie("token", token, cookieOptions);
 
   res.status(200).json({
     message: "User loggedIn successfully",
@@ -190,7 +207,7 @@ async function getMeController(req,res){
 }
 
 async function logoutController(req, res) {
-  res.clearCookie("token");
+  res.clearCookie("token", cookieOptions);
 
   res.status(200).json({
     message: "Logged out successfully",
