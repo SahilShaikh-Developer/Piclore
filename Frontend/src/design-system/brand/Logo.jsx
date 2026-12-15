@@ -34,9 +34,9 @@ const Logo = ({ variant = "full", size = "md" }) => {
       >
         <defs>
           <linearGradient id={gradId} x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" style={{ stopColor: "var(--ds-blue-700)" }} />
-            <stop offset="55%" style={{ stopColor: "var(--ds-blue-600)" }} />
-            <stop offset="100%" style={{ stopColor: "var(--ds-cyan-400)" }} />
+            <stop offset="0%" style={{ stopColor: "var(--ds-color-brand-start)" }} />
+            <stop offset="55%" style={{ stopColor: "var(--ds-color-brand-mid)" }} />
+            <stop offset="100%" style={{ stopColor: "var(--ds-color-brand-end)" }} />
           </linearGradient>
           <mask id={maskId} maskUnits="userSpaceOnUse">
             <path d={BUBBLE_PATH} fill="white" />
