@@ -8,9 +8,13 @@ function parsePort(rawPort) {
   if (typeof rawPort !== "string" || rawPort.trim().length === 0) {
     return 3000;
   }
-  const parsed = Number(rawPort.trim());
-  if (!Number.isInteger(parsed) || parsed <= 0 || parsed > 65535) {
-    return 3000;
+  const trimmed = rawPort.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    return null;
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > 65535) {
+    return null;
   }
   return parsed;
 }
@@ -48,13 +52,26 @@ const cookieOptions = Object.freeze({
 });
 
 /**
- * Exits with code 1 if any required secret or connection string is missing.
+ * Exits with code 1 if required env vars are missing or PORT is invalid.
  */
 function validateEnv() {
   const missing = REQUIRED_ENV_VARS.filter((name) => {
     const value = process.env[name];
     return typeof value !== "string" || value.trim().length === 0;
   });
+  const hasInvalidPort = config.port === null;
+
+  if (missing.length > 0 && hasInvalidPort) {
+    console.error(
+      `Invalid environment: missing ${missing.join(", ")}; PORT must be an integer from 1 to 65535`,
+    );
+    process.exit(1);
+  }
+
+  if (hasInvalidPort) {
+    console.error("Invalid environment: PORT must be an integer from 1 to 65535");
+    process.exit(1);
+  }
 
   if (missing.length > 0) {
     console.error(

@@ -1,6 +1,7 @@
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
+const mongoose = require("mongoose");
 const { config } = require("./config/env");
 
 const app = express();
@@ -28,9 +29,13 @@ const authRouter = require("./routes/auth.routes");
 const postRouter = require("./routes/post.routes");
 const userRouter = require("./routes/user.routes");
 
-// health check (no database call)
+// health check (no database query or ping)
 app.get("/api/health", (req, res) => {
-  res.status(200).json({ status: "ok" });
+  if (mongoose.connection.readyState === 1) {
+    return res.status(200).json({ status: "ok" });
+  }
+
+  return res.status(503).json({ status: "unavailable" });
 });
 
 // using routes
