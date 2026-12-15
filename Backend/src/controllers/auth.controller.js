@@ -2,42 +2,81 @@ const userModel = require("../models/user.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 async function registerController(req, res) {
-  const { username, email, password, bio, profileImage } = req.body;
+  const { username, email, password, bio, profileImage } = req.body || {};
 
-  //    const isUserExistByEmail = await userModel.findOne({email})
+  if (typeof username !== "string" || username.trim().length === 0) {
+    return res.status(400).json({
+      message: "Username is required",
+    });
+  }
 
-  //    if(isUserExistByEmail){
-  //     return res.status(409).json({
-  //         message:"User already registered with the same email"
-  //     })
-  //    }
+  const trimmedUsername = username.trim();
+  if (trimmedUsername.length < 3) {
+    return res.status(400).json({
+      message: "Username must be at least 3 characters",
+    });
+  }
+  if (trimmedUsername.length > 30) {
+    return res.status(400).json({
+      message: "Username must be at most 30 characters",
+    });
+  }
 
-  //    const isUserExistsByUsername = await userModel.findOne({username})
+  if (typeof email !== "string" || email.trim().length === 0) {
+    return res.status(400).json({
+      message: "Email is required",
+    });
+  }
 
-  //    if(isUserExistsByUsername){
-  //     return res.status(409).json({
-  //         message:"User already exists by username"
-  //     })
-  //    }
+  const normalizedEmail = email.trim().toLowerCase();
+  if (normalizedEmail.length > 254) {
+    return res.status(400).json({
+      message: "Email must be at most 254 characters",
+    });
+  }
+  if (!EMAIL_REGEX.test(normalizedEmail)) {
+    return res.status(400).json({
+      message: "Enter a valid email address",
+    });
+  }
+
+  if (typeof password !== "string" || password.trim().length === 0) {
+    return res.status(400).json({
+      message: "Password is required",
+    });
+  }
+  if (password.length < 8) {
+    return res.status(400).json({
+      message: "Password must be at least 8 characters",
+    });
+  }
+  if (Buffer.byteLength(password, "utf8") > 72) {
+    return res.status(400).json({
+      message: "Password must be at most 72 bytes",
+    });
+  }
+
   const isUserAlreadyExists = await userModel.findOne({
-    $or: [{ username }, { email }],
+    $or: [{ username: trimmedUsername }, { email: normalizedEmail }],
   });
 
   if (isUserAlreadyExists) {
     return res.status(409).json({
       message:
-        isUserAlreadyExists.email === email
+        isUserAlreadyExists.email === normalizedEmail
           ? "Email already exists"
           : "Username already exists",
     });
   }
 
-  const hash = await bcrypt.hash(password ,10);
+  const hash = await bcrypt.hash(password, 10);
 
   const user = await userModel.create({
-    username,
-    email,
+    username: trimmedUsername,
+    email: normalizedEmail,
     bio,
     profileImage,
     password: hash,
@@ -66,17 +105,28 @@ async function registerController(req, res) {
 }
 
 async function loginController(req, res) {
-  const { username, email, password } = req.body;
+  const { username, email, password } = req.body || {};
+
+  const hasUsername = typeof username === "string" && username.trim().length > 0;
+  const hasEmail = typeof email === "string" && email.trim().length > 0;
+  const hasPassword = typeof password === "string" && password.trim().length > 0;
+
+  if ((!hasUsername && !hasEmail) || !hasPassword) {
+    return res.status(400).json({
+      message: "Username and password are required",
+    });
+  }
+
+  const lookupFilters = [];
+  if (hasUsername) {
+    lookupFilters.push({ username: username.trim() });
+  }
+  if (hasEmail) {
+    lookupFilters.push({ email: email.trim().toLowerCase() });
+  }
 
   const user = await userModel.findOne({
-    $or: [
-      {
-        username: username, 
-      },
-      {
-        email: email,
-      },
-    ],
+    $or: lookupFilters,
   }).select("+password");
   if (!user) {
     return res.status(409).json({

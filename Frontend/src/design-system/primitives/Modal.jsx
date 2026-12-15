@@ -8,7 +8,7 @@ const Modal = ({
   onClose,
   title,
   size = "md",
-  theme = "dark",
+  theme,
   returnFocusRef,
   initialFocusRef,
   closeLabel = "Close modal",
@@ -79,7 +79,7 @@ const Modal = ({
     <div
       className="ds-modal-backdrop"
       data-ds=""
-      data-theme={theme}
+      data-theme={theme || undefined}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();

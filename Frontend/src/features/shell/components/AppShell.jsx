@@ -5,7 +5,7 @@ import MainNav from "./MainNav";
 
 const AppShell = () => {
   return (
-    <div data-ds="" data-theme="dark" className="app-shell ds-app-shell">
+    <div data-ds="" className="app-shell ds-app-shell">
       <div className="ds-ambient-bg" aria-hidden="true" />
       <a className="ds-skip-link" href="#main">
         Skip to content

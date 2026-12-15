@@ -135,7 +135,7 @@ const Post = ({ user, post, onToggleLike, onToggleFollow, onDeletePost, currentU
             to={`/profile/${encodeURIComponent(post.user.username)}`}
           >
             <Avatar
-              size="sm"
+              size="md"
               src={user.profileImage}
               alt={`${user.username}'s avatar`}
               name={user.username}

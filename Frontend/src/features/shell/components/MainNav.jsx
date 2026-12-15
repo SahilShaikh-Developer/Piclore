@@ -1,6 +1,5 @@
 import { Link, NavLink } from "react-router";
 import {
-  Button,
   Avatar,
   Home,
   IconButton,
@@ -8,6 +7,7 @@ import {
   PlusSquare,
   Search,
   Settings,
+  ThemeToggle,
   User,
 } from "../../../design-system";
 import Logo from "../../../design-system/brand/Logo";
@@ -48,16 +48,19 @@ const MainNav = () => {
       <header className="ds-glass ds-glass--medium ds-shell-topbar">
         <div className="ds-shell-topbar-row">
           <Logo variant="full" size="sm" />
-          <IconButton
-            variant="ghost"
-            size="md"
-            aria-label={logoutLoading ? "Logging out..." : "Logout"}
-            title={logoutLoading ? "Logging out..." : "Logout"}
-            disabled={logoutLoading}
-            onClick={handleLogoutClick}
-          >
-            <LogOut size={20} />
-          </IconButton>
+          <div className="ds-shell-topbar-actions">
+            <ThemeToggle />
+            <IconButton
+              variant="ghost"
+              size="md"
+              aria-label={logoutLoading ? "Logging out..." : "Logout"}
+              title={logoutLoading ? "Logging out..." : "Logout"}
+              disabled={logoutLoading}
+              onClick={handleLogoutClick}
+            >
+              <LogOut size={20} />
+            </IconButton>
+          </div>
         </div>
         {logoutError && (
           <p className="ds-shell-error" role="alert">
@@ -107,7 +110,7 @@ const MainNav = () => {
               aria-label={user.username}
             >
               <Avatar
-                size="sm"
+                size="md"
                 src={user.profileImage}
                 alt={`${user.username}'s avatar`}
                 name={user.username}
@@ -116,17 +119,18 @@ const MainNav = () => {
             </Link>
           )}
 
-          <div className="ds-shell-logout-full">
-            <Button
-              variant="secondary"
+          <div className="ds-shell-actions-desktop">
+            <IconButton
+              variant="ghost"
               size="md"
-              className="ds-shell-logout-btn"
-              leftIcon={<LogOut size={18} />}
+              aria-label="Logout"
+              title="Logout"
               disabled={logoutLoading}
               onClick={handleLogoutClick}
             >
-              {logoutLoading ? "Logging out..." : "Logout"}
-            </Button>
+              <LogOut size={20} />
+            </IconButton>
+            <ThemeToggle size="md" />
           </div>
 
           <div className="ds-shell-logout-rail">
@@ -147,6 +151,10 @@ const MainNav = () => {
               {logoutError}
             </p>
           )}
+
+          <div className="ds-shell-theme-rail">
+            <ThemeToggle />
+          </div>
         </div>
       </nav>
     </>

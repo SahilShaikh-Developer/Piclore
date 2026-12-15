@@ -51,6 +51,12 @@
   min-height: 44px;
 }
 
+.ds-shell-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
 .ds-shell-nav {
   position: fixed;
   top: 0;
@@ -135,6 +141,7 @@
   gap: var(--ds-space-3);
   min-height: 44px;
   padding: var(--ds-space-2) var(--ds-space-3);
+  margin-inline: calc(-1 * var(--ds-space-3));
   border-radius: var(--ds-radius-md);
   color: var(--ds-color-text);
   text-decoration: none;
@@ -147,7 +154,7 @@
 }
 
 .ds-shell-user-name {
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-md);
   font-weight: var(--ds-font-semibold);
   color: var(--ds-color-text);
   overflow: hidden;
@@ -155,16 +162,28 @@
   white-space: nowrap;
 }
 
-.ds-shell-logout-full {
-  display: block;
-}
-
-.ds-btn.ds-shell-logout-btn {
+.ds-shell-actions-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
-  justify-content: flex-start;
+
+  .ds-icon-btn {
+    background-color: var(--ds-color-glass-subtle);
+    border-color: var(--ds-color-border);
+
+    &:hover:not(:disabled) {
+      background-color: var(--ds-color-surface-hover);
+      color: var(--ds-color-text);
+    }
+  }
 }
 
 .ds-shell-logout-rail {
+  display: none;
+}
+
+.ds-shell-theme-rail {
   display: none;
 }
 
@@ -234,14 +253,26 @@
     width: 44px;
     height: 44px;
     padding: 0;
+    margin-inline: 0;
     justify-content: center;
+
+    .ds-avatar {
+      width: var(--ds-space-8);
+      height: var(--ds-space-8);
+      font-size: var(--ds-text-xs);
+    }
   }
 
-  .ds-shell-logout-full {
+  .ds-shell-actions-desktop {
     display: none;
   }
 
   .ds-shell-logout-rail {
+    display: flex;
+    justify-content: center;
+  }
+
+  .ds-shell-theme-rail {
     display: flex;
     justify-content: center;
   }
