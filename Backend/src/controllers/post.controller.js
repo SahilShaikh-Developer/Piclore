@@ -22,12 +22,27 @@ async function createPostController(req, res) {
     folder: "insta-clone-posts",
   });
 
-  const post = await postModel.create({
-    caption: req.body?.caption,
-    imgUrl: file.url,
-    imageFileId: file.fileId ?? null,
-    user: req.user.id,
-  });
+  let post;
+  try {
+    post = await postModel.create({
+      caption: req.body?.caption,
+      imgUrl: file.url,
+      imageFileId: file.fileId ?? null,
+      user: req.user.id,
+    });
+  } catch (err) {
+    if (file.fileId) {
+      try {
+        await deleteImageKitFile(file.fileId);
+      } catch (cleanupErr) {
+        console.error(
+          "Post create rollback cleanup failed:",
+          cleanupErr?.name || "Error",
+        );
+      }
+    }
+    throw err;
+  }
 
   res.status(201).json({
     message: "Post create successfully",
