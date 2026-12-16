@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const postModel = require("../models/post.model");
 const { toFile } = require("@imagekit/nodejs");
 const { getImageKitClient } = require("../config/imagekit");
+const { deleteImageKitFile } = require("../services/imagekit.service");
 const { isValidObjectId } = require("../utils/objectId");
 const likeModel = require("../models/like.model");
 const followModel = require("../models/follow.model");
@@ -24,12 +25,19 @@ async function createPostController(req, res) {
   const post = await postModel.create({
     caption: req.body?.caption,
     imgUrl: file.url,
+    imageFileId: file.fileId ?? null,
     user: req.user.id,
   });
 
   res.status(201).json({
     message: "Post create successfully",
-    post,
+    post: {
+      _id: post._id,
+      caption: post.caption,
+      imgUrl: post.imgUrl,
+      user: post.user,
+      __v: post.__v,
+    },
   });
 }
 
@@ -328,15 +336,34 @@ async function getFeedController(req, res) {
 async function deletePostController(req, res) {
   const postId = req.params.postId;
 
-  const post = await validateTargetPost(postId, res);
+  if (!isValidObjectId(postId)) {
+    return res.status(400).json({
+      message: "Invalid id",
+    });
+  }
+
+  const post = await postModel.findById(postId).select("+imageFileId");
   if (!post) {
-    return;
+    return res.status(404).json({
+      message: "Post not found",
+    });
   }
 
   if (post.user?.toString() !== String(req.user.id)) {
     return res.status(403).json({
       message: "You can only delete your own posts",
     });
+  }
+
+  if (post.imageFileId) {
+    try {
+      await deleteImageKitFile(post.imageFileId);
+    } catch (err) {
+      console.error("Post image delete failed:", err?.name || "Error");
+      return res.status(502).json({
+        message: "Could not delete the image. Please try again.",
+      });
+    }
   }
 
   const deletedPost = await postModel.findOneAndDelete({

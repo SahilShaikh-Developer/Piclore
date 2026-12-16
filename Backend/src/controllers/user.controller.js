@@ -3,6 +3,7 @@ const postModel = require("../models/post.model");
 const userModel = require("../models/user.model");
 const { toFile } = require("@imagekit/nodejs");
 const { getImageKitClient } = require("../config/imagekit");
+const { deleteImageKitFile } = require("../services/imagekit.service");
 
 async function validateTargetUser(req, res, selfErrorMessage) {
   const followerUsername = req.user.username;
@@ -221,6 +222,17 @@ async function searchUsersController(req, res) {
   });
 }
 
+async function tryDeleteImageKitFile(fileId, label) {
+  if (!fileId) {
+    return;
+  }
+  try {
+    await deleteImageKitFile(fileId);
+  } catch (err) {
+    console.error(`${label}:`, err?.name || "Error");
+  }
+}
+
 async function updateMyProfileController(req, res) {
   const rawBio = req.body?.bio;
   const hasBio = rawBio !== undefined;
@@ -247,8 +259,24 @@ async function updateMyProfileController(req, res) {
     });
   }
 
+  let oldFileId = null;
   let profileImage;
+  let newFileId = null;
+
   if (hasAvatar) {
+    const currentUser = await userModel
+      .findById(req.user.id)
+      .select("+profileImageFileId")
+      .lean();
+
+    if (!currentUser) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    oldFileId = currentUser.profileImageFileId || null;
+
     try {
       const file = await getImageKitClient().files.upload({
         file: await toFile(Buffer.from(req.file.buffer), "file"),
@@ -256,8 +284,9 @@ async function updateMyProfileController(req, res) {
         folder: "insta-clone-avatars",
       });
       profileImage = file.url;
+      newFileId = file.fileId ?? null;
     } catch (err) {
-      console.error(err?.message || "Image upload failed");
+      console.error("Avatar upload failed:", err?.name || "Error");
       return res.status(502).json({
         message: "Image upload failed. Please try again.",
       });
@@ -270,21 +299,33 @@ async function updateMyProfileController(req, res) {
   }
   if (profileImage !== undefined) {
     updates.profileImage = profileImage;
+    updates.profileImageFileId = newFileId;
   }
 
-  const updatedUser = await userModel
-    .findByIdAndUpdate(
-      req.user.id,
-      { $set: updates },
-      { returnDocument: "after" },
-    )
-    .select("username email bio profileImage -_id")
-    .lean();
+  let updatedUser;
+  try {
+    updatedUser = await userModel
+      .findByIdAndUpdate(
+        req.user.id,
+        { $set: updates },
+        { returnDocument: "after" },
+      )
+      .select("username email bio profileImage -_id")
+      .lean();
+  } catch (err) {
+    await tryDeleteImageKitFile(newFileId, "Avatar rollback cleanup failed");
+    throw err;
+  }
 
   if (!updatedUser) {
+    await tryDeleteImageKitFile(newFileId, "Avatar cleanup failed");
     return res.status(404).json({
       message: "User not found",
     });
+  }
+
+  if (oldFileId && oldFileId !== newFileId) {
+    await tryDeleteImageKitFile(oldFileId, "Old avatar cleanup failed");
   }
 
   return res.status(200).json({

@@ -9,6 +9,11 @@ const postSchema = new mongoose.Schema({
     type: String,
     required: [true, "imgUrl is required for creating an post"],
   },
+  imageFileId: {
+    type: String,
+    default: null,
+    select: false,
+  },
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "users",
