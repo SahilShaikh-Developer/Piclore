@@ -3,6 +3,7 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const { config } = require("./config/env");
+const noStore = require("./middlewares/noStore.middleware");
 
 const app = express();
 
@@ -29,6 +30,8 @@ const authRouter = require("./routes/auth.routes");
 const postRouter = require("./routes/post.routes");
 const userRouter = require("./routes/user.routes");
 
+app.use("/api", noStore);
+
 // health check (no database query or ping)
 app.get("/api/health", (req, res) => {
   if (mongoose.connection.readyState === 1) {
@@ -52,6 +55,13 @@ app.use((err, req, res, next) => {
 
   if (res.headersSent) {
     return next(err);
+  }
+
+  if (
+    (req.path === "/api" || req.path.startsWith("/api/")) &&
+    !res.getHeader("Cache-Control")
+  ) {
+    res.setHeader("Cache-Control", "no-store");
   }
 
   const candidateStatus =
