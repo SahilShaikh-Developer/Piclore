@@ -6,8 +6,8 @@ const { config } = require("./config/env");
 
 const app = express();
 
-if (config.isProduction) {
-  app.set("trust proxy", 1);
+if (config.trustProxyHops > 0) {
+  app.set("trust proxy", config.trustProxyHops);
 }
 
 const allowedOrigins = config.isProduction

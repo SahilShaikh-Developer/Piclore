@@ -1,5 +1,6 @@
 const express = require("express")
 const identifyUser = require("../middlewares/auth.middleware")
+const { profileUpdateLimiter } = require("../middlewares/rateLimit.middleware")
 const { avatarUpload } = require("../middlewares/upload.middleware")
 const userController = require("../controllers/user.controller")
 
@@ -23,7 +24,7 @@ userRouter.delete("/follow/:username",identifyUser,userController.unFollowUserCo
 
 userRouter.get("/search",identifyUser,userController.searchUsersController)
 
-userRouter.patch("/me",identifyUser,avatarUpload,userController.updateMyProfileController)
+userRouter.patch("/me", identifyUser, profileUpdateLimiter, avatarUpload, userController.updateMyProfileController)
 
 userRouter.get("/:username",identifyUser,userController.getUserProfileController)
 

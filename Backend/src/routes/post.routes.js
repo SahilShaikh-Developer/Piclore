@@ -2,6 +2,7 @@ const express = require("express");
 const postController = require("../controllers/post.controller");
 const commentController = require("../controllers/comment.controller");
 const identifyUser = require("../middlewares/auth.middleware");
+const { postUploadLimiter } = require("../middlewares/rateLimit.middleware");
 const { postImageUpload } = require("../middlewares/upload.middleware");
 
 const postRouter = express.Router();
@@ -14,6 +15,7 @@ const postRouter = express.Router();
 postRouter.post(
   "/",
   identifyUser,
+  postUploadLimiter,
   postImageUpload,
   postController.createPostController,
 );

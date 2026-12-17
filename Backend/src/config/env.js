@@ -19,6 +19,21 @@ function parsePort(rawPort) {
   return parsed;
 }
 
+function parseTrustProxyHops(rawHops, isProductionEnv) {
+  if (typeof rawHops !== "string" || rawHops.trim().length === 0) {
+    return isProductionEnv ? 2 : 0;
+  }
+  const trimmed = rawHops.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    return null;
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isSafeInteger(parsed) || parsed < 0 || parsed > 5) {
+    return null;
+  }
+  return parsed;
+}
+
 function parseClientUrl(rawClientUrl) {
   if (typeof rawClientUrl !== "string" || rawClientUrl.trim().length === 0) {
     return "http://localhost:5173";
@@ -36,6 +51,10 @@ const isProduction = nodeEnv === "production";
 
 const config = Object.freeze({
   port: parsePort(process.env.PORT),
+  trustProxyHops: parseTrustProxyHops(
+    process.env.TRUST_PROXY_HOPS,
+    isProduction,
+  ),
   clientUrl: parseClientUrl(process.env.CLIENT_URL),
   nodeEnv,
   isProduction,
@@ -52,7 +71,7 @@ const cookieOptions = Object.freeze({
 });
 
 /**
- * Exits with code 1 if required env vars are missing or PORT is invalid.
+ * Exits with code 1 if required env vars are missing or PORT/TRUST_PROXY_HOPS is invalid.
  */
 function validateEnv() {
   const missing = REQUIRED_ENV_VARS.filter((name) => {
@@ -60,25 +79,31 @@ function validateEnv() {
     return typeof value !== "string" || value.trim().length === 0;
   });
   const hasInvalidPort = config.port === null;
+  const hasInvalidTrustProxyHops = config.trustProxyHops === null;
 
-  if (missing.length > 0 && hasInvalidPort) {
-    console.error(
-      `Invalid environment: missing ${missing.join(", ")}; PORT must be an integer from 1 to 65535`,
-    );
-    process.exit(1);
-  }
-
-  if (hasInvalidPort) {
-    console.error("Invalid environment: PORT must be an integer from 1 to 65535");
-    process.exit(1);
-  }
-
+  const issues = [];
   if (missing.length > 0) {
+    issues.push(`missing ${missing.join(", ")}`);
+  }
+  if (hasInvalidPort) {
+    issues.push("PORT must be an integer from 1 to 65535");
+  }
+  if (hasInvalidTrustProxyHops) {
+    issues.push("TRUST_PROXY_HOPS must be an integer from 0 to 5");
+  }
+
+  if (issues.length === 0) {
+    return;
+  }
+
+  if (missing.length > 0 && !hasInvalidPort && !hasInvalidTrustProxyHops) {
     console.error(
       `Missing required environment variables: ${missing.join(", ")}`,
     );
-    process.exit(1);
+  } else {
+    console.error(`Invalid environment: ${issues.join("; ")}`);
   }
+  process.exit(1);
 }
 
 module.exports = {
